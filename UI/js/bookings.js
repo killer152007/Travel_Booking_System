@@ -134,50 +134,66 @@ function searchTrains(event) {
 
 function displayTrainResults(trains) {
     const resultsDiv = document.getElementById('trainResults');
+
     if (trains.length === 0) {
-        resultsDiv.innerHTML = '<p class="empty-message">No trains found. Try different search criteria.</p>';
+        resultsDiv.innerHTML =
+            '<p class="empty-message">No trains found. Try different search criteria.</p>';
         return;
     }
 
-    resultsDiv.innerHTML = trains.map(train => `
-        <div class="result-card">
-            <div class="result-header">
-                <div class="result-title">${train.trainNo}</div>
-                <div class="rating">⭐ ${train.rating}</div>
+    resultsDiv.innerHTML = trains.map(train => {
+
+        const coaches = [
+            ['Sleeper', train.sleeper],
+            ['AC 3-tier', train.ac3],
+            ['AC 2-tier', train.ac2],
+            ['Chair', train.chair]
+        ];
+
+        const availableCoaches = coaches
+            .filter(([name, price]) => price !== undefined)
+            .map(([name, price]) => `
+                <button class="btn btn-primary"
+                    onclick="bookService(${train.id}, 'Train', '${name}', ${price})">
+                    ${name} - ₹${price}
+                </button>
+            `).join('');
+
+        return `
+            <div class="result-card">
+                <div class="result-header">
+                    <div class="result-title">${train.trainNo}</div>
+                    <div class="rating">⭐ ${train.rating}</div>
+                </div>
+
+                <div class="result-details">
+                    <div class="result-detail-item">
+                        <strong>From:</strong> ${train.origin}
+                    </div>
+
+                    <div class="result-detail-item">
+                        <strong>To:</strong> ${train.destination}
+                    </div>
+
+                    <div class="result-detail-item">
+                        <strong>Departure:</strong> ${train.departure}
+                    </div>
+
+                    <div class="result-detail-item">
+                        <strong>Arrival:</strong> ${train.arrival}
+                    </div>
+                </div>
+
+                <div style="margin-top:15px;">
+                    <h4>Select Coach Type:</h4>
+
+                    <div style="display:flex; gap:10px; margin-top:10px; flex-wrap:wrap;">
+                        ${availableCoaches}
+                    </div>
+                </div>
             </div>
-            <div class="result-details">
-                <div class="result-detail-item">
-                    <strong>From:</strong> ${train.origin}
-                </div>
-                <div class="result-detail-item">
-                    <strong>To:</strong> ${train.destination}
-                </div>
-                <div class="result-detail-item">
-                    <strong>Departure:</strong> ${train.departure}
-                </div>
-                <div class="result-detail-item">
-                    <strong>Arrival:</strong> ${train.arrival}
-                </div>
-            </div>
-            <div style="margin-top: 15px;">
-                <h4>Select Coach Type:</h4>
-                <div style="display: flex; gap: 10px; margin-top: 10px; flex-wrap: wrap;">
-                    <button class="btn btn-primary" onclick="bookService(${train.id}, 'Train', 'Sleeper', ${train.sleeper})">
-                        Sleeper - ₹${train.sleeper}
-                    </button>
-                    <button class="btn btn-primary" onclick="bookService(${train.id}, 'Train', 'AC 3-tier', ${train.ac3})">
-                        AC 3-tier - ₹${train.ac3}
-                    </button>
-                    <button class="btn btn-primary" onclick="bookService(${train.id}, 'Train', 'AC 2-tier', ${train.ac2})">
-                        AC 2-tier - ₹${train.ac2}
-                    </button>
-                    <button class="btn btn-primary" onclick="bookService(${train.id}, 'Train', 'Chair', ${train.chair})">
-                        Chair - ₹${train.chair}
-                    </button>
-                </div>
-            </div>
-        </div>
-    `).join('');
+        `;
+    }).join('');
 }
 
 // Search buses
