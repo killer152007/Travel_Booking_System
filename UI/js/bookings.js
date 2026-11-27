@@ -7,8 +7,40 @@ const mockFlights = [
 ];
 
 const mockTrains = [
-    { id: 1, trainNo: '12345', origin: 'Mumbai', destination: 'Delhi', departure: '2024-12-15 20:00', arrival: '2024-12-16 10:00', sleeper: 800, ac3: 1500, ac2: 2500, chair: 600, rating: 4.3 },
-    { id: 2, trainNo: '67890', origin: 'Bangalore', destination: 'Chennai', departure: '2024-12-15 18:00', arrival: '2024-12-16 06:00', sleeper: 600, ac3: 1200, ac2: 2000, chair: 500, rating: 4.0 }
+    {
+        id: 1,
+        trainNo: 'TR1001',
+        origin: 'Delhi',
+        destination: 'Goa',
+        departure: '2026-12-15 06:00',
+        arrival: '2026-12-15 12:00',
+        sleeper: 600,
+        ac3: 900,
+        ac2: 1300,
+        rating: 4.5
+    },
+    {
+        id: 2,
+        trainNo: 'TR1002',
+        origin: 'Mumbai',
+        destination: 'Jaipur',
+        departure: '2026-12-20 07:00',
+        arrival: '2026-12-20 11:00',
+        sleeper: 700,
+        ac3: 1000,
+        rating: 4.3
+    },
+    {
+        id: 3,
+        trainNo: 'TR1003',
+        origin: 'Delhi',
+        destination: 'Jaipur',
+        departure: '2026-12-25 08:00',
+        arrival: '2026-12-25 14:00',
+        ac2: 1400,
+        chair: 800,
+        rating: 4.6
+    }
 ];
 
 const mockBuses = [
